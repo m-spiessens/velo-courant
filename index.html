@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
   <title>Velo Courant | Elektricien voor kleine jobs</title>
-  <meta name="description" content="Velo Courant helpt met kleine elektrische werken, reparaties, problemen oplossen en voorbereiding op keuringsattest in de buurt van Rijmenam.">
+  <meta name="description" content="Velo Courant helpt met kleine elektrische werken, reparaties, problemen oplossen en voorbereiding op keuringsattest.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root { --navy:#101827; --yellow:#ffc400; --cream:#f7f7f2; --ink:#18202d; --line:#dfe3e8; }
     * { box-sizing:border-box; }
@@ -17,6 +16,9 @@
     body { margin:0; font-family:Inter, sans-serif; color:var(--ink); background:var(--cream); }
     a { color:inherit; }
     .container { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
+    .construction-banner { background:var(--yellow); color:var(--navy); border-block:2px solid var(--navy); }
+    .construction-banner .container { min-height:52px; display:flex; align-items:center; justify-content:center; gap:10px; text-align:center; padding:10px 0; font-weight:800; }
+    .construction-banner strong { text-transform:uppercase; }
     nav { height:84px; display:flex; align-items:center; justify-content:space-between; }
     .brand { display:flex; align-items:center; gap:12px; text-decoration:none; font-family:"Archivo Black", sans-serif; }
     .brand img { width:58px; height:58px; border-radius:50%; object-fit:cover; }
@@ -82,9 +84,16 @@
       section { padding:68px 0; }
     }
   </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
   <header>
+    <div class="construction-banner" role="status">
+      <div class="container">
+        <strong>Website in opbouw</strong>
+        <span>— ik start met het aannemen van kleine jobs in de tweede helft van 2027.</span>
+      </div>
+    </div>
     <nav class="container" aria-label="Hoofdnavigatie">
       <a class="brand" href="#top" aria-label="Velo Courant">
         <img src="Logo.jpg" alt="Logo Velo Courant">
@@ -211,7 +220,6 @@
   <script>
     const rijmenam = [51.0086, 4.6050];
     const map = L.map('service-map', { scrollWheelZoom: false });
-    // Leaflet requires an initial view before layers can be added/projected.
     map.setView(rijmenam, 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
