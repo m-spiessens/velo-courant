@@ -211,6 +211,8 @@
   <script>
     const rijmenam = [51.0086, 4.6050];
     const map = L.map('service-map', { scrollWheelZoom: false });
+    // Leaflet requires an initial view before layers can be added/projected.
+    map.setView(rijmenam, 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bijdragers'
