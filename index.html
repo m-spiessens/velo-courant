@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
   <title>Velo Courant | Elektricien voor kleine jobs</title>
-  <meta name="description" content="Velo Courant helpt met kleine elektrische werken, reparaties, problemen oplossen en voorbereiding op keuringsattest.">
+  <meta name="description" content="Velo Courant helpt met kleine elektrische werken, reparaties, problemen oplossen en voorbereiding op keuringsattest in de buurt van Rijmenam.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root { --navy:#101827; --yellow:#ffc400; --cream:#f7f7f2; --ink:#18202d; --line:#dfe3e8; }
     * { box-sizing:border-box; }
@@ -44,6 +45,14 @@
     .service-number { width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:var(--navy); color:var(--yellow); font-family:"Archivo Black", sans-serif; }
     .service h3 { margin:24px 0 12px; font-size:21px; }
     .service p { color:#647084; line-height:1.65; margin:0; }
+    #werkgebied { background:#f0f2ed; }
+    .work-area { display:grid; grid-template-columns:.8fr 1.2fr; gap:36px; align-items:center; }
+    .work-area-copy { background:var(--navy); color:white; border-radius:12px; padding:36px; }
+    .work-area-copy h2 { font-size:clamp(32px,4vw,48px); line-height:1.05; margin:12px 0 18px; text-transform:uppercase; }
+    .work-area-copy p { color:#d8dde7; line-height:1.7; }
+    .work-area-copy .radius { display:inline-block; margin:8px 0 18px; padding:10px 14px; color:var(--navy); background:var(--yellow); border-radius:6px; font-weight:800; }
+    #service-map { height:420px; width:100%; min-width:0; border-radius:12px; border:1px solid var(--line); z-index:0; }
+    .map-note { font-size:12px; color:#647084; margin:10px 0 0; line-height:1.5; }
     #projecten { background:white; }
     .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
     .project { border-radius:10px; overflow:hidden; background:var(--navy); color:white; }
@@ -68,6 +77,8 @@
       h1 { font-size:50px; }
       .section-heading, .cta-inner, footer .container { align-items:flex-start; flex-direction:column; }
       .services, .projects { grid-template-columns:1fr; }
+      .work-area { grid-template-columns:1fr; }
+      #service-map { height:360px; }
       section { padding:68px 0; }
     }
   </style>
@@ -81,6 +92,7 @@
       </a>
       <div class="nav-links">
         <a href="#diensten">Diensten</a>
+        <a href="#werkgebied">Werkgebied</a>
         <a href="#projecten">Projecten</a>
         <a class="button" href="#contact">Contacteer mij</a>
       </div>
@@ -134,6 +146,24 @@
       </div>
     </section>
 
+    <section id="werkgebied">
+      <div class="container">
+        <div class="work-area">
+          <div class="work-area-copy">
+            <div class="eyebrow">Lokaal & duurzaam</div>
+            <h2>Ik kom met de fiets</h2>
+            <p>Geen bestelwagen voor een kleine klus. Ik spring op de fiets voor een praktische, milieubewuste service in de buurt.</p>
+            <div class="radius">Werkgebied: 5 km rond Rijmenam</div>
+            <p>Woon je binnen de cirkel? Stuur me gerust een berichtje over je elektrische klus.</p>
+          </div>
+          <div>
+            <div id="service-map" role="img" aria-label="Kaart met een straal van 5 kilometer rond Rijmenam"></div>
+            <p class="map-note">De cirkel toont een benaderende straal van 5 km in vogelvlucht rond Rijmenam; de fietsafstand kan verschillen. Kaartgegevens © OpenStreetMap-bijdragers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="projecten">
       <div class="container">
         <div class="section-heading">
@@ -177,5 +207,23 @@
       <span>Elektricien · België</span>
     </div>
   </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const rijmenam = [51.0086, 4.6050];
+    const map = L.map('service-map', { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bijdragers'
+    }).addTo(map);
+    const serviceCircle = L.circle(rijmenam, {
+      radius: 5000,
+      color: '#101827',
+      weight: 2,
+      fillColor: '#ffc400',
+      fillOpacity: 0.24
+    }).addTo(map);
+    L.marker(rijmenam).addTo(map).bindPopup('<strong>Rijmenam</strong><br>Centrum van mijn werkgebied');
+    map.fitBounds(serviceCircle.getBounds(), { padding: [28, 28] });
+  </script>
 </body>
 </html>
