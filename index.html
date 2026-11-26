@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Velo Courant | Elektricien voor kleine jobs</title>
+  <meta name="description" content="Velo Courant helpt met kleine elektrische werken, reparaties, problemen oplossen en voorbereiding op keuringsattest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#101827; --yellow:#ffc400; --cream:#f7f7f2; --ink:#18202d; --line:#dfe3e8; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Inter, sans-serif; color:var(--ink); background:var(--cream); }
+    a { color:inherit; }
+    .container { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
+    nav { height:84px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; font-family:"Archivo Black", sans-serif; }
+    .brand img { width:58px; height:58px; border-radius:50%; }
+    .brand span { color:var(--navy); font-size:21px; text-transform:uppercase; }
+    .nav-links { display:flex; gap:28px; align-items:center; }
+    .nav-links a { text-decoration:none; font-weight:700; font-size:14px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:6px; background:var(--yellow); color:var(--navy); text-decoration:none; font-weight:800; box-shadow:0 5px 0 #d89b00; }
+    .hero { background:var(--navy); color:white; overflow:hidden; }
+    .hero-inner { min-height:590px; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:40px; }
+    .eyebrow { color:var(--yellow); font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:13px; }
+    h1, h2, h3 { font-family:"Archivo Black", sans-serif; margin-top:0; }
+    h1 { max-width:650px; margin:18px 0 22px; font-size:clamp(48px, 7vw, 82px); line-height:.92; text-transform:uppercase; }
+    h1 em { color:var(--yellow); font-style:normal; }
+    .hero p { max-width:580px; color:#d8dde7; font-size:19px; line-height:1.7; }
+    .hero-actions { display:flex; gap:16px; margin-top:32px; }
+    .hero-actions .secondary { border:1px solid #667085; box-shadow:none; background:transparent; color:white; }
+    .hero-logo { position:relative; display:grid; place-items:center; }
+    .hero-logo::before { content:""; position:absolute; width:430px; height:430px; border-radius:50%; background:var(--yellow); opacity:.09; }
+    .hero-logo img { position:relative; width:min(100%, 520px); filter:drop-shadow(0 20px 30px rgba(0,0,0,.25)); }
+    section { padding:92px 0; }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:38px; }
+    .section-heading h2 { margin:10px 0 0; font-size:clamp(36px, 5vw, 58px); line-height:1; text-transform:uppercase; }
+    .section-heading p { max-width:470px; color:#647084; line-height:1.7; margin:0; }
+    .services { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .service { background:white; border:1px solid var(--line); padding:30px; border-radius:10px; min-height:270px; }
+    .service-number { width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:var(--navy); color:var(--yellow); font-family:"Archivo Black", sans-serif; }
+    .service h3 { margin:24px 0 12px; font-size:21px; }
+    .service p { color:#647084; line-height:1.65; margin:0; }
+    #projecten { background:white; }
+    .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .project { border-radius:10px; overflow:hidden; background:var(--navy); color:white; }
+    .project-image { height:220px; display:grid; place-items:center; background:linear-gradient(135deg,#e9edf2,#cfd6df); color:#667085; }
+    .project-image span { padding:10px 14px; background:white; border-radius:999px; font-size:13px; font-weight:700; }
+    .project-info { padding:24px; }
+    .project-info h3 { margin:0 0 8px; }
+    .project-info p { margin:0; color:#bbc3d1; line-height:1.55; }
+    .cta { background:var(--yellow); }
+    .cta-inner { display:flex; justify-content:space-between; align-items:center; gap:30px; }
+    .cta h2 { margin:8px 0 0; color:var(--navy); font-size:clamp(34px,5vw,54px); text-transform:uppercase; }
+    .cta .button { background:var(--navy); color:white; box-shadow:0 5px 0 #050a12; white-space:nowrap; }
+    footer { background:#0b111d; color:#d5dae4; padding:34px 0; }
+    footer .container { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    footer strong { color:white; }
+    @media (max-width:800px) {
+      .nav-links a:not(.button) { display:none; }
+      .hero-inner { grid-template-columns:1fr; padding:60px 0 30px; }
+      .hero-logo { order:-1; }
+      .hero-logo img { width:min(360px,90%); }
+      .hero-logo::before { width:300px; height:300px; }
+      h1 { font-size:50px; }
+      .section-heading, .cta-inner, footer .container { align-items:flex-start; flex-direction:column; }
+      .services, .projects { grid-template-columns:1fr; }
+      section { padding:68px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Hoofdnavigatie">
+      <a class="brand" href="#top" aria-label="Velo Courant">
+        <img src="logo.png" alt="Logo Velo Courant">
+        <span>Velo Courant</span>
+      </a>
+      <div class="nav-links">
+        <a href="#diensten">Diensten</a>
+        <a href="#projecten">Projecten</a>
+        <a class="button" href="#contact">Contacteer mij</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow">Elektrische werken · Kleine jobs</div>
+          <h1>Probleem gevonden. <em>Opgelost.</em></h1>
+          <p>Praktische hulp voor uw kleine elektrische werken: van reparatie en storing tot installatie en voorbereiding op een keuringsattest.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Vraag een offerte</a>
+            <a class="button secondary" href="#diensten">Bekijk diensten</a>
+          </div>
+        </div>
+        <div class="hero-logo">
+          <img src="logo.png" alt="Velo Courant, elektricien">
+        </div>
+      </div>
+    </section>
+
+    <section id="diensten">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" style="color:#a67800">Wat ik doe</div>
+            <h2>Diensten</h2>
+          </div>
+          <p>Geen grootse bouwsite nodig. Ik kies voor duidelijke communicatie, een degelijke uitvoering en een resultaat dat klopt.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <div class="service-number">01</div>
+            <h3>Reparaties & storingen</h3>
+            <p>Defecte stopcontacten, schakelaars, verlichting of installatieproblemen snel en zorgvuldig opgespoord en hersteld.</p>
+          </article>
+          <article class="service">
+            <div class="service-number">02</div>
+            <h3>Kleine elektrische werken</h3>
+            <p>Vervanging of uitbreiding van elektrische punten, nieuwe lampen, bekabeling en praktische aanpassingen in huis of bedrijf.</p>
+          </article>
+          <article class="service">
+            <div class="service-number">03</div>
+            <h3>Keuringsvoorbereiding</h3>
+            <p>Controle, opsporing van tekortkomingen en voorbereidende werkzaamheden zodat u beter klaar bent voor uw keuringsattest.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projecten">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" style="color:#a67800">Uitvoering</div>
+            <h2>Recente projecten</h2>
+          </div>
+          <p>Vervang deze voorbeelden door foto's van uw eigen realisaties. De kaartvorm blijft netjes op mobiel en desktop.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-image"><span>Foto komt hier</span></div>
+            <div class="project-info"><h3>Nieuwe verlichting</h3><p>Installatie van praktische en duurzame verlichting.</p></div>
+          </article>
+          <article class="project">
+            <div class="project-image"><span>Foto komt hier</span></div>
+            <div class="project-info"><h3>Storing onderzocht</h3><p>Oorzaak gevonden en defect veilig hersteld.</p></div>
+          </article>
+          <article class="project">
+            <div class="project-image"><span>Foto komt hier</span></div>
+            <div class="project-info"><h3>Stopcontacten vernieuwd</h3><p>Extra aansluitpunten en een strakkere afwerking.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container cta-inner">
+        <div>
+          <div class="eyebrow" style="color:#7f6000">Kleine job? Grote oplossing.</div>
+          <h2>Vertel wat er moet gebeuren</h2>
+        </div>
+        <a class="button" href="mailto:info@velocourant.be">Stuur een e-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Velo Courant</strong>
+      <span>Elektricien · België</span>
+    </div>
+  </footer>
+</body>
+</html>
