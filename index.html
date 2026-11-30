@@ -162,12 +162,12 @@
             <div class="eyebrow">Lokaal & duurzaam</div>
             <h2>Ik kom met de fiets</h2>
             <p>Geen bestelwagen voor een kleine klus. Ik spring op de fiets voor een praktische, milieubewuste service in de buurt.</p>
-            <div class="radius">Werkgebied: 5 km rond Rijmenam</div>
+            <div class="radius">Werkgebied: 7 km rond Rijmenam</div>
             <p>Woon je binnen de cirkel? Stuur me gerust een berichtje over je elektrische klus.</p>
           </div>
           <div>
-            <div id="service-map" role="img" aria-label="Kaart met een straal van 5 kilometer rond Rijmenam"></div>
-            <p class="map-note">De cirkel toont een benaderende straal van 5 km in vogelvlucht rond Rijmenam; de fietsafstand kan verschillen. Kaartgegevens © OpenStreetMap-bijdragers.</p>
+            <div id="service-map" role="img" aria-label="Kaart met een straal van 7 kilometer rond Rijmenam"></div>
+            <p class="map-note">De cirkel toont een benaderende straal van 7 km in vogelvlucht rond Rijmenam; de fietsafstand kan verschillen. Kaartgegevens © OpenStreetMap-bijdragers.</p>
           </div>
         </div>
       </div>
@@ -218,7 +218,7 @@
   </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
-    const rijmenam = [51.0086, 4.6050];
+    const rijmenam = [51.00304, 4.58760];
     const map = L.map('service-map', { scrollWheelZoom: false });
     map.setView(rijmenam, 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -226,7 +226,7 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bijdragers'
     }).addTo(map);
     const serviceCircle = L.circle(rijmenam, {
-      radius: 5000,
+      radius: 7000,
       color: '#101827',
       weight: 2,
       fillColor: '#ffc400',
